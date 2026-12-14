@@ -83,8 +83,8 @@
         .columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            width: 100%;
+            gap: 0px;
+            width: 90%;
             font-size: 14px;
             line-height: 1.55;
             text-shadow:
@@ -93,26 +93,30 @@
         }
 
         .column {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            gap: 0;
+            text-align: center; 
         }
 
-        .column .item {
-            margin: 0;
-            padding: 0;
-            line-height: 1.55;
-            font-weight: 400;
+        .column-inner {
+            display: inline-block;
+            text-align: left; 
+transform: translateX(8px);
         }
 
+        .column .item,
         .column .heading {
             margin: 0;
             padding: 0;
             line-height: 1.55;
+        }
+
+        .column .heading {
             font-weight: 700;
             text-decoration: underline;
             text-underline-offset: 3px;
+        }
+
+        .column .item {
+            font-weight: 400;
         }
 
         #back-link,
@@ -143,7 +147,7 @@
                 gap: 4px;
             }
 
-            .column {
+            .column-inner {
                 text-align: center;
             }
         }
@@ -160,49 +164,55 @@
         <div id="ultra-image" role="img" aria-label="Ultra"></div>
 
         <div class="columns">
-            <!-- Column 1: 11 lines -->
+            <!-- Column 1 -->
             <div class="column">
-                <div class="heading">Owners</div>
-                <div class="item">Prax</div>
-                <div class="item">Tzar</div>
-                <div class="item">Citgo</div>
-                <div class="heading">Leads</div>
-                <div class="item">Fang (creative lead)</div>
-                <div class="item">Nonuser</div>
-                <div class="item">Tim</div>
-                <div class="item">Coboah</div>
-                <div class="heading">Players</div>
-                <div class="item">Guapp</div>
+                <div class="column-inner">
+                    <div class="heading">Owners</div>
+                    <div class="item">Prax</div>
+                    <div class="item">Tzar</div>
+                    <div class="item">Citgo</div>
+                    <div class="heading">Leads</div>
+                    <div class="item">Fang (creative)</div>
+                    <div class="item">Nonuser</div>
+                    <div class="item">Tim</div>
+                    <div class="item">Coboah</div>
+                    <div class="heading">Players</div>
+                    <div class="item">Guapp</div>
+                </div>
             </div>
 
-            <!-- Column 2: 11 lines -->
+            <!-- Column 2 -->
             <div class="column">
-                <div class="item">Hinter</div>
-                <div class="item">Phobia</div>
-                <div class="item">Vince</div>
-                <div class="item">Goofuh</div>
-                <div class="item">Logie</div>
-                <div class="item">Dirt</div>
-                <div class="item">Scarlet</div>
-                <div class="item">Eterno</div>
-                <div class="item">Sprays</div>
-                <div class="item">Dire</div>
-                <div class="item">Det</div>
+                <div class="column-inner">
+                    <div class="item">Hinter</div>
+                    <div class="item">Phobia</div>
+                    <div class="item">Vince</div>
+                    <div class="item">Goofuh</div>
+                    <div class="item">Logie</div>
+                    <div class="item">Dirt</div>
+                    <div class="item">Scarlet</div>
+                    <div class="item">Eterno</div>
+                    <div class="item">Sprays</div>
+                    <div class="item">Dire</div>
+                    <div class="item">Det</div>
+                </div>
             </div>
 
-            <!-- Column 3: 11 lines -->
+            <!-- Column 3 -->
             <div class="column">
-                <div class="item">7ty</div>
-                <div class="item">L8r</div>
-                <div class="heading">Creatives</div>
-                <div class="item">gtthk</div>
-                <div class="item">Diffuse</div>
-                <div class="item">Piey</div>
-                <div class="item">Monsoon</div>
-                <div class="item">Council</div>
-                <div class="item">2tsuji</div>
-                <div class="item">Dethfelt</div>
-                <div class="item">Nomad</div>
+                <div class="column-inner">
+                    <div class="item">7ty</div>
+                    <div class="item">L8r</div>
+                    <div class="heading">Creatives</div>
+                    <div class="item">gtthk</div>
+                    <div class="item">Diffuse</div>
+                    <div class="item">Piey</div>
+                    <div class="item">Monsoon</div>
+                    <div class="item">Council</div>
+                    <div class="item">2tsuji</div>
+                    <div class="item">Dethfelt</div>
+                    <div class="item">Nomad</div>
+                </div>
             </div>
         </div>
 
