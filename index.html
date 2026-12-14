@@ -21,18 +21,40 @@
     <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
 
     <style>
+        /* Shared colour that gently moves between white and lime green. */
+        @property --pulse-color {
+            syntax: "<color>";
+            inherits: true;
+            initial-value: #ffffff;
+        }
+
+        :root {
+            --pulse-color: #ffffff;
+            animation: colourOscillation 20s ease-in-out infinite;
+        }
+
+        @keyframes colourOscillation {
+            0%, 100% { --pulse-color: #ffffff; }
+            50% { --pulse-color: #C5FA87; }
+        }
+
         * {
             box-sizing: border-box;
         }
 
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            background: #000;
-        }
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+}
+
+body {
+    background: #000 url("./bg.png") no-repeat center center fixed;
+    background-size: cover;
+}
 
         body {
             display: flex;
@@ -47,13 +69,13 @@
             justify-content: center;
             gap: 0.025em;
             white-space: nowrap;
-            color: #fff;
+            color: var(--pulse-color);
             font-size: clamp(2rem, 11vw, 150px);
             line-height: 1;
             text-shadow:
-                0 0 5px rgba(255,255,255,0.65),
-                0 0 14px rgba(255,255,255,0.35),
-                0 0 30px rgba(255,255,255,0.15);
+                0 0 5px color-mix(in srgb, var(--pulse-color) 65%, transparent),
+                0 0 14px color-mix(in srgb, var(--pulse-color) 35%, transparent),
+                0 0 30px color-mix(in srgb, var(--pulse-color) 15%, transparent);
         }
 
         .digit-cell {
@@ -81,7 +103,73 @@
         .half.bottom {
             bottom: 0;
         }
+#countdown-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    transform: translateY(-24px);
+}
 
+#ultra-image {
+    display: block;
+    width: clamp(100px, 15vw, 220px); /* Exactly the previous PNG width. */
+    height: auto;
+    aspect-ratio: 1 / 1; /* Set to the SVG's actual ratio after it loads. */
+    background-color: var(--pulse-color);
+
+    /* Use the SVG directly as a mask; no fetch() or inline SVG parsing. */
+    -webkit-mask-image: url("./ultra.svg");
+    mask-image: url("./ultra.svg");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mask-mode: alpha;
+
+    filter:
+        drop-shadow(0 0 5px color-mix(in srgb, var(--pulse-color) 65%, transparent))
+        drop-shadow(0 0 14px color-mix(in srgb, var(--pulse-color) 35%, transparent))
+        drop-shadow(0 0 30px color-mix(in srgb, var(--pulse-color) 15%, transparent));
+}
+
+#social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    margin-top: -14px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--pulse-color);
+}
+
+#social-links a,
+#social-links a:link {
+    color: var(--pulse-color);
+    font-weight: 400;
+    text-decoration: underline;
+}
+
+#social-links a:hover {
+    color: var(--pulse-color);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+#social-links a:visited {
+    color: var(--pulse-color);
+    font-weight: 400;
+    text-decoration: underline;
+}
         .number {
     position: absolute;
     left: 0;
@@ -92,16 +180,16 @@
     justify-content: center;
     font-size: 1em;
     line-height: 1.12em;
-    color: #fff;
+    color: var(--pulse-color);
 
     filter: url(#filmGrain);
 
     text-shadow:
-        0 0 3px rgba(255,255,255,0.9),
-        0 0 8px rgba(255,255,255,0.75),
-        0 0 18px rgba(255,255,255,0.5),
-        0 0 35px rgba(255,255,255,0.3),
-        0 0 60px rgba(255,255,255,0.15);
+        0 0 3px color-mix(in srgb, var(--pulse-color) 90%, transparent),
+        0 0 8px color-mix(in srgb, var(--pulse-color) 75%, transparent),
+        0 0 18px color-mix(in srgb, var(--pulse-color) 50%, transparent),
+        0 0 35px color-mix(in srgb, var(--pulse-color) 30%, transparent),
+        0 0 60px color-mix(in srgb, var(--pulse-color) 15%, transparent);
 }
 
         .half.top .number {
@@ -190,7 +278,7 @@
         .separator {
             width: 0.22em;
             text-align: center;
-            color: #fff;
+            color: var(--pulse-color);
             opacity: 0.9;
             transform: translateY(-0.035em);
         }
@@ -206,16 +294,33 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            :root, #ultra-image {
+                animation: none;
+            }
+
             .digit-cell.flipping .flap {
                 animation: none;
             }
         }
+
     </style>
 </head>
 
 <body>
 
+    <div id="countdown-container">
+
+    <div id="ultra-image" role="img" aria-label="Ultra"></div>
+
     <div id="timer"></div>
+
+    <nav id="social-links" aria-label="Social links">
+        <a href="https://x.com/ultratium" target="_blank" rel="noopener noreferrer">x</a>
+        <span aria-hidden="true"> / </span>
+        <a href="https://www.youtube.com/@ultratium" target="_blank" rel="noopener noreferrer">yt</a>
+    </nav>
+
+</div>
 
     <!-- SVG film grain filter -->
     <svg width="0" height="0" style="position:absolute">
@@ -281,6 +386,21 @@
     <script>
         const timer = document.getElementById("timer");
         const noise = document.getElementById("noise");
+
+        // Read the SVG's natural dimensions without fetching or parsing its contents.
+        // This preserves its proportions while matching the old PNG's responsive width.
+        const ultraContainer = document.getElementById("ultra-image");
+        const ultraProbe = new Image();
+        ultraProbe.onload = () => {
+            if (ultraProbe.naturalWidth && ultraProbe.naturalHeight) {
+                ultraContainer.style.aspectRatio =
+                    `${ultraProbe.naturalWidth} / ${ultraProbe.naturalHeight}`;
+            }
+        };
+        ultraProbe.onerror = () => {
+            console.error("Could not load ./ultra.svg. Check that it is beside index.html and named exactly ultra.svg.");
+        };
+        ultraProbe.src = "./ultra.svg";
 
         // 6:00 PM American Eastern Standard Time, 19 December 2026.
         const targetDate = new Date("2026-12-19T16:00:00-05:00").getTime();
