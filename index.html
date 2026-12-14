@@ -25,16 +25,16 @@
         @property --pulse-color {
             syntax: "<color>";
             inherits: true;
-            initial-value: #ffffff;
+            initial-value: #90D63E;
         }
 
         :root {
-            --pulse-color: #ffffff;
+            --pulse-color: #90D63E;
             animation: colourOscillation 20s ease-in-out infinite;
         }
 
         @keyframes colourOscillation {
-            0%, 100% { --pulse-color: #ffffff; }
+            0%, 100% { --pulse-color: #90D63E; }
             50% { --pulse-color: #C5FA87; }
         }
 
@@ -133,10 +133,12 @@ body {
     mask-size: contain;
     mask-mode: alpha;
 
-    filter:
-        drop-shadow(0 0 5px color-mix(in srgb, var(--pulse-color) 65%, transparent))
-        drop-shadow(0 0 14px color-mix(in srgb, var(--pulse-color) 35%, transparent))
-        drop-shadow(0 0 30px color-mix(in srgb, var(--pulse-color) 15%, transparent));
+filter:
+    drop-shadow(0 0 3px color-mix(in srgb, var(--pulse-color) 90%, transparent))
+    drop-shadow(0 0 8px color-mix(in srgb, var(--pulse-color) 75%, transparent))
+    drop-shadow(0 0 18px color-mix(in srgb, var(--pulse-color) 50%, transparent))
+    drop-shadow(0 0 35px color-mix(in srgb, var(--pulse-color) 30%, transparent))
+    drop-shadow(0 0 60px color-mix(in srgb, var(--pulse-color) 15%, transparent));
 }
 
 #social-links {
