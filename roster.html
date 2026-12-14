@@ -134,23 +134,28 @@ transform: translateX(8px);
             font-weight: 700;
         }
 
-        @media (max-width: 600px) {
-            .columns {
-                gap: 12px;
-                font-size: 13px;
-            }
-        }
 
-        @media (max-width: 420px) {
-            .columns {
-                grid-template-columns: 1fr;
-                gap: 4px;
-            }
+@media (max-width: 600px) {
+    .columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        width: 100%;
+        font-size: 10px;
+        line-height: 1.5;
+    }
 
-            .column-inner {
-                text-align: center;
-            }
-        }
+    .column-inner {
+        transform: none;
+        text-align: left;
+    }
+}
+
+@media (max-width: 360px) {
+    .columns {
+        font-size: 9px;
+    }
+}
+
 
         @media (prefers-reduced-motion: reduce) {
             :root {
