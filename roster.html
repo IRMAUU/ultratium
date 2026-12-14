@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Roster | ultratium</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
+
+    <style>
+        @property --pulse-color {
+            syntax: "<color>";
+            inherits: true;
+            initial-value: #90D63E;
+        }
+
+        :root {
+            --pulse-color: #90D63E;
+            animation: colourOscillation 20s ease-in-out infinite;
+        }
+
+        @keyframes colourOscillation {
+            0%, 100% { --pulse-color: #90D63E; }
+            50% { --pulse-color: #C5FA87; }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            margin: 0;
+            background: #000;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+            color: var(--pulse-color);
+            font-family: "WDXL Lubrifont SC", sans-serif;
+        }
+
+        .roster-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            width: min(760px, 100%);
+            text-align: center;
+            transform: translateY(-12px);
+        }
+
+        #ultra-image {
+            display: block;
+            width: 36px;
+            height: 36px;
+            background: var(--pulse-color);
+            -webkit-mask: url("./ultra.svg") center / contain no-repeat;
+            mask: url("./ultra.svg") center / contain no-repeat;
+            filter:
+                drop-shadow(0 0 3px color-mix(in srgb, var(--pulse-color) 90%, transparent))
+                drop-shadow(0 0 8px color-mix(in srgb, var(--pulse-color) 75%, transparent))
+                drop-shadow(0 0 18px color-mix(in srgb, var(--pulse-color) 50%, transparent));
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 36px;
+            width: 100%;
+            font-size: 14px;
+            line-height: 1.55;
+            text-shadow:
+                0 0 3px color-mix(in srgb, var(--pulse-color) 70%, transparent),
+                0 0 10px color-mix(in srgb, var(--pulse-color) 35%, transparent);
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        section h2 {
+            margin: 0 0 5px;
+            font: inherit;
+            font-weight: 400;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #back-link,
+        #back-link:link,
+        #back-link:visited {
+            color: var(--pulse-color);
+            font-family: monospace;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1;
+            text-decoration: underline;
+        }
+
+        #back-link:hover {
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .columns {
+                gap: 20px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .column {
+                gap: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="roster-page">
+        <div id="ultra-image" role="img" aria-label="Ultra"></div>
+
+        <div class="columns">
+            <div class="column">
+                <section aria-labelledby="owners-heading">
+                    <h2 id="owners-heading">Owners</h2>
+                    <ul>
+                        <li>Prax</li>
+                        <li>Tzar</li>
+                        <li>Citgo</li>
+                    </ul>
+                </section>
+                <section aria-labelledby="leads-heading">
+                    <h2 id="leads-heading">Leads</h2>
+                    <ul>
+                        <li>Fang (creative lead)</li>
+                        <li>Nonuser</li>
+                        <li>Tim</li>
+                        <li>Coboah</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="column">
+                <section aria-labelledby="players-heading">
+                    <h2 id="players-heading">Players</h2>
+                    <ul>
+                        <li>Guapp</li>
+                        <li>Hinter</li>
+                        <li>Phobia</li>
+                        <li>Vince</li>
+                        <li>Goofuh</li>
+                        <li>Logie</li>
+                        <li>Dirt</li>
+                        <li>Scarlet</li>
+                        <li>Eterno</li>
+                        <li>Sprays</li>
+                        <li>Dire</li>
+                        <li>Det</li>
+                        <li>7ty</li>
+                        <li>L8r</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="column">
+                <section aria-labelledby="creatives-heading">
+                    <h2 id="creatives-heading">Creatives</h2>
+                    <ul>
+                        <li>gtthk</li>
+                        <li>Diffuse</li>
+                        <li>Piey</li>
+                        <li>Monsoon</li>
+                        <li>Council</li>
+                        <li>2tsuji</li>
+                        <li>Dethfelt</li>
+                        <li>Nomad</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <a id="back-link" href="./index.html" onclick="if (history.length > 1) { history.back(); return false; }">&lt;back</a>
+    </main>
+</body>
+</html>
